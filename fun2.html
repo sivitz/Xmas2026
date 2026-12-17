@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Beach Break – Sivitz 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 32%, #bae6fd 52%, #fef08a 60%);
+    }
+
+    /* Sun & soft clouds */
+    .sun {
+      position: absolute;
+      top: 7%;
+      right: 10%;
+      width: clamp(58px, 14vw, 96px);
+      height: clamp(58px, 14vw, 96px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #facc15 65%, #f59e0b 100%);
+      box-shadow: 0 0 45px 18px rgba(250, 204, 21, 0.55);
+      z-index: 1;
+    }
+
+    .cloud {
+      position: absolute;
+      font-size: clamp(2.2rem, 7vw, 3.6rem);
+      opacity: 0.85;
+      z-index: 2;
+      animation: drift linear infinite;
+      pointer-events: none;
+    }
+
+    .cloud.c1 { top: 9%; left: -80px; animation-duration: 34s; }
+    .cloud.c2 { top: 18%; left: -100px; animation-duration: 46s; animation-delay: 12s; font-size: clamp(1.8rem, 5.5vw, 2.8rem); }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 180px)); }
+    }
+
+    /* Ocean background */
+    .ocean {
+      position: absolute;
+      top: 42%;
+      left: 0;
+      width: 100%;
+      height: 28%;
+      background: linear-gradient(180deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    /* Regular rolling waves */
+    .wave {
+      position: absolute;
+      left: -25%;
+      width: 150%;
+      height: 46px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.85) 0%, rgba(224,242,254,0.65) 45%, transparent 70%);
+      border-radius: 50%;
+      animation: waveCrash 4.5s ease-in-out infinite;
+    }
+
+    .wave.w1 { bottom: 6%; animation-duration: 4.2s; }
+    .wave.w2 { bottom: 22%; animation-duration: 5.5s; animation-delay: 1.5s; opacity: 0.7; }
+    .wave.w3 { bottom: 40%; animation-duration: 6.8s; animation-delay: 3s; opacity: 0.5; }
+
+    @keyframes waveCrash {
+      0%   { transform: translateY(-6px) scaleX(1); opacity: 0.4; }
+      50%  { transform: translateY(14px) scaleX(1.06); opacity: 0.95; }
+      100% { transform: translateY(-6px) scaleX(1); opacity: 0.4; }
+    }
+
+    /* Sandy Beach */
+    .sand {
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      width: 110%;
+      height: 36%;
+      background: linear-gradient(180deg, #fde68a 0%, #fcd34d 45%, #f59e0b 100%);
+      border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+      z-index: 4;
+      box-shadow: 0 -6px 18px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Swaying Palm Trees */
+    .palm {
+      position: absolute;
+      bottom: 29%;
+      z-index: 6;
+      font-size: clamp(4.2rem, 13vw, 6.8rem);
+      transform-origin: bottom center;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.18));
+    }
+
+    .palm.left {
+      left: -8px;
+      animation: swayLeft 3.8s ease-in-out infinite alternate;
+    }
+
+    .palm.right {
+      right: -8px;
+      transform: scaleX(-1);
+      animation: swayRight 4.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayLeft {
+      from { transform: rotate(-6deg); }
+      to   { transform: rotate(7deg); }
+    }
+
+    @keyframes swayRight {
+      from { transform: scaleX(-1) rotate(-5deg); }
+      to   { transform: scaleX(-1) rotate(8deg); }
+    }
+
+    /* Beach Shack */
+    .shack {
+      position: absolute;
+      bottom: 31%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: clamp(130px, 34vw, 185px);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .shack-roof {
+      width: 116%;
+      margin-left: -8%;
+      height: 36px;
+      background: repeating-linear-gradient(
+        115deg,
+        #b45309 0px,
+        #b45309 10px,
+        #d97706 10px,
+        #d97706 20px
+      );
+      clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+      border-bottom: 4px solid #78350f;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .shack-body {
+      position: relative;
+      height: 68px;
+      background: #fef3c7;
+      border: 3px solid #92400e;
+      border-top: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+    }
+
+    .shack-sign {
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .shack-window {
+      width: 58%;
+      height: 26px;
+      background: #78350f;
+      border-radius: 4px 4px 0 0;
+      border-bottom: 5px solid #d97706;
+    }
+
+    /* Beach Chairs */
+    .chairs {
+      position: absolute;
+      bottom: 29.5%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 clamp(28px, 12vw, 110px);
+      z-index: 6;
+      pointer-events: none;
+      font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+    }
+
+    .chair-group {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    /* People walking on the shoreline */
+    .people-layer {
+      position: absolute;
+      bottom: 25%;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .person {
+      position: absolute;
+      bottom: 0;
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.22));
+      transition: transform 2.2s ease-in, opacity 2s ease-in;
+    }
+
+    .person .inner {
+      display: inline-block;
+      animation: strollBob 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes strollBob {
+      from { transform: translateY(0) rotate(-3deg); }
+      to   { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    .person.p1 { left: 14%; animation: walkA 10s ease-in-out infinite alternate; }
+    .person.p2 { left: 45%; animation: walkB 12s ease-in-out infinite alternate; }
+    .person.p3 { left: 74%; animation: walkC 11s ease-in-out infinite alternate; }
+
+    @keyframes walkA {
+      from { transform: translateX(0); }
+      to   { transform: translateX(18vw); }
+    }
+    @keyframes walkB {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-16vw); }
+    }
+    @keyframes walkC {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-20vw); }
+    }
+
+    /* Washed out to sea state */
+    .person.washed {
+      animation: none !important;
+      transform: translateY(-95px) translateX(22vw) rotate(540deg) scale(0.45) !important;
+      opacity: 0;
+    }
+
+    /* Giant 30-second Rogue Wave */
+    .big-wave {
+      position: absolute;
+      top: 100%;
+      left: -10%;
+      width: 120%;
+      height: 55%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, #38bdf8 22%, #0284c7 65%, #0369a1 100%);
+      border-radius: 50% 50% 0 0 / 60px 60px 0 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 -18px 30px rgba(255,255,255,0.85);
+    }
+
+    .big-wave.crash {
+      animation: megaCrash 4.2s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes megaCrash {
+      0%   { top: 105%; opacity: 0; transform: scaleY(0.8); }
+      18%  { top: 38%; opacity: 0.96; transform: scaleY(1.1); }
+      45%  { top: 28%; opacity: 0.95; transform: scaleY(1.25); }
+      75%  { top: 55%; opacity: 0.8; transform: scaleY(0.95); }
+      100% { top: 105%; opacity: 0; transform: scaleY(0.8); }
+    }
+
+    /* Top wave timer badge */
+    .wave-badge {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      left: 12px;
+      z-index: 12;
+      background: rgba(2, 132, 199, 0.82);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 2px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Top-right navigation links */
+    .nav-links {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 12;
+      display: flex;
+      gap: 6px;
+    }
+
+    .back-link {
+      background: rgba(255,255,255,0.85);
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #0284c7;
+    }
+
+    /* Foreground 4 Buttons */
+    .buttons-grid {
+      position: absolute;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 440px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    .beach-btn {
+      cursor: pointer;
+      border: 3px solid #fff;
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      box-shadow: 0 5px 0 rgba(0,0,0,0.28), 0 10px 18px rgba(0,0,0,0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .beach-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.28), 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-cats { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .btn-qa   { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+    .btn-dumb { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-dont { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 19, 38, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fffbeb;
+      color: #1e293b;
+      border: 4px solid #0284c7;
+      border-radius: 22px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+    }
+
+    .modal h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #0369a1;
+    }
+
+    .modal p {
+      font-size: 1.02rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      border: none;
+      background: #0284c7;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 26px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="wave-badge">🌊 Big wave in: <span id="wave-timer">30</span>s</div>
+
+    <div class="nav-links">
+      <a href="fun.html" class="back-link">← Fun</a>
+      <a href="index.html" class="back-link">← Home</a>
+    </div>
+
+    <div class="sun"></div>
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+
+    <!-- Ocean & Crashing Waves -->
+    <div class="ocean">
+      <div class="wave w3"></div>
+      <div class="wave w2"></div>
+      <div class="wave w1"></div>
+    </div>
+
+    <!-- Sand -->
+    <div class="sand"></div>
+
+    <!-- Beach Shack -->
+    <div class="shack">
+      <div class="shack-roof"></div>
+      <div class="shack-body">
+        <div class="shack-sign">Sivitz Shack</div>
+        <div class="shack-window"></div>
+      </div>
+    </div>
+
+    <!-- Beach Chairs -->
+    <div class="chairs">
+      <div class="chair-group">🏖️<span>🪑</span></div>
+      <div class="chair-group"><span>🪑</span>🏖️</div>
+    </div>
+
+    <!-- Swaying Palm Trees -->
+    <div class="palm left">🌴</div>
+    <div class="palm right">🌴</div>
+
+    <!-- People Walking -->
+    <div class="people-layer" id="people-layer">
+      <div class="person p1"><span class="inner">🚶‍♀️</span></div>
+      <div class="person p2"><span class="inner">🚶‍♂️</span></div>
+      <div class="person p3"><span class="inner">🧍‍♀️</span></div>
+    </div>
+
+    <!-- Giant Rogue Wave -->
+    <div class="big-wave" id="big-wave"></div>
+
+    <!-- 4 Foreground Buttons -->
+    <div class="buttons-grid">
+      <button class="beach-btn btn-cats" data-modal="cats">we got cats</button>
+      <button class="beach-btn btn-qa" data-modal="qa">Q&amp;A</button>
+      <button class="beach-btn btn-dumb" data-modal="dumb">dumb stuff</button>
+      <button class="beach-btn btn-dont" data-modal="dont">don’t click</button>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <p id="modal-body"></p>
+      <button class="modal-close" id="modal-close">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    const waveEl = document.getElementById("big-wave");
+    const timerEl = document.getElementById("wave-timer");
+    const people = document.querySelectorAll(".person");
+    let countdown = 30;
+    let isCrashing = false;
+
+    function triggerBigWave() {
+      if (isCrashing) return;
+      isCrashing = true;
+      waveEl.classList.remove("crash");
+      void waveEl.offsetWidth; // restart animation
+      waveEl.classList.add("crash");
+
+      // Wash the people out to sea right as the wave hits them
+      setTimeout(() => {
+        people.forEach((p) => p.classList.add("washed"));
+      }, 950);
+
+      // Reset people back onto the sand after the wave recedes
+      setTimeout(() => {
+        people.forEach((p) => p.classList.remove("washed"));
+        isCrashing = false;
+      }, 4800);
+    }
+
+    setInterval(() => {
+      countdown--;
+      if (countdown <= 0) {
+        triggerBigWave();
+        countdown = 30;
+      }
+      timerEl.textContent = countdown;
+    }, 1000);
+
+    // Button modal content
+    const modalContent = {
+      cats: {
+        title: "🐱 We Got Cats",
+        body: "Meow! You can replace this popup with photos of your favorite cats or link this button to a cats.html page."
+      },
+      qa: {
+        title: "❓ Q&A",
+        body: "Q: Why did the wave wash everyone away?\nA: Because they didn't watch the 30-second timer!"
+      },
+      dumb: {
+        title: "🤪 Dumb Stuff",
+        body: "Certified nonsense zone. Add your favorite family inside jokes, silly memes, or random videos right here."
+      },
+      dont: {
+        title: "🚫 I Said Don't Click!",
+        body: "You couldn't resist... so here comes a rogue wave!"
+      }
+    };
+
+    const backdrop = document.getElementById("modal-backdrop");
+    const mTitle = document.getElementById("modal-title");
+    const mBody = document.getElementById("modal-body");
+
+    document.querySelectorAll(".beach-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.modal;
+        mTitle.textContent = modalContent[key].title;
+        mBody.textContent = modalContent[key].body;
+        backdrop.classList.add("open");
+
+        if (key === "dont") {
+          triggerBigWave();
+          countdown = 30;
+          timerEl.textContent = countdown;
+        }
+      });
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => {
+      backdrop.classList.remove("open");
+    });
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
