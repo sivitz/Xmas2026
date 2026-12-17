@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Sivitz 2026 Xmas Spectacular</title>
   <style>
     * {
@@ -76,7 +76,7 @@
     /* Center headline */
     .hero-text {
       position: absolute;
-      top: 26%;
+      top: 25%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 92%;
@@ -107,7 +107,7 @@
     /* Flying Santa & Sleigh */
     .santa-track {
       position: absolute;
-      top: 12%;
+      top: 11%;
       left: -320px;
       z-index: 5;
       white-space: nowrap;
@@ -123,7 +123,7 @@
     }
 
     .santa-track-2 {
-      top: 44%;
+      top: 42%;
       left: auto;
       right: -320px;
       font-size: clamp(1.5rem, 4.5vw, 2.6rem);
@@ -153,7 +153,7 @@
     /* Huge Cannons on the left & right edges */
     .cannon {
       position: absolute;
-      bottom: 118px;
+      bottom: 145px;
       z-index: 7;
       display: flex;
       align-items: flex-end;
@@ -203,7 +203,7 @@
       bottom: 0;
       left: -10%;
       width: 120%;
-      height: 145px;
+      height: 175px;
       background: radial-gradient(ellipse at 50% 0%, #ffffff 0%, #e6f2ff 65%, #cbdcf0 100%);
       border-radius: 50% 50% 0 0 / 35% 35% 0 0;
       z-index: 4;
@@ -213,7 +213,7 @@
     /* Running kids layer */
     .kids-layer {
       position: absolute;
-      bottom: 92px;
+      bottom: 120px;
       left: 0;
       width: 100%;
       height: 55px;
@@ -274,39 +274,42 @@
       to   { transform: translateX(calc(-100vw - 100px)); }
     }
 
-    /* Giant Bottom Fun Button (2x+ size) */
+    /* Giant Bottom Fun Button */
     .fun-btn-wrap {
       position: absolute;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      bottom: max(18px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
-      width: 90%;
+      width: 92%;
+      max-width: 560px;
       text-align: center;
     }
 
     .fun-btn {
-      display: inline-block;
-      padding: 28px 96px;
-      font-size: clamp(2.6rem, 11vw, 3.6rem);
+      display: block;
+      width: 100%;
+      padding: clamp(24px, 6vw, 38px) 24px;
+      font-size: clamp(3.2rem, 15vw, 5rem);
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
+      line-height: 1;
       color: #fff;
       text-decoration: none;
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      border: 6px solid #fde047;
+      border: 7px solid #fde047;
       border-radius: 999px;
       box-shadow:
-        0 9px 0 #7f1d1d,
-        0 16px 32px rgba(0, 0, 0, 0.55);
+        0 10px 0 #7f1d1d,
+        0 18px 36px rgba(0, 0, 0, 0.58);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .fun-btn:active {
       transform: translateY(6px);
       box-shadow:
-        0 3px 0 #7f1d1d,
-        0 6px 14px rgba(0, 0, 0, 0.45);
+        0 4px 0 #7f1d1d,
+        0 8px 16px rgba(0, 0, 0, 0.45);
     }
 
     @media (min-width: 768px) {
@@ -315,7 +318,7 @@
         transform: translateY(-2px);
       }
       .cannon {
-        bottom: 124px;
+        bottom: 152px;
       }
     }
   </style>
@@ -418,7 +421,7 @@
       setTimeout(() => barrel.classList.remove("recoil"), 140);
 
       const startX = isLeft ? 124 : W - 124;
-      const startY = H - 205;
+      const startY = H - 232;
       const speedX = (isLeft ? 1 : -1) * (W * 0.0085 + Math.random() * (W * 0.005) + 2.8);
       const speedY = -(H * 0.017 + Math.random() * 3.5 + 2.5);
 
