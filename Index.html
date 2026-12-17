@@ -275,36 +275,36 @@
     }
 
     /* Giant Bottom Fun Button */
+        /* Massive Bottom Fun Button */
     .fun-btn-wrap {
-      position: absolute;
-      bottom: max(18px, env(safe-area-inset-bottom));
+      position: fixed;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 10;
-      width: 92%;
+      z-index: 99;
+      width: 92vw;
       max-width: 560px;
       text-align: center;
     }
 
     .fun-btn {
-      display: block;
-      width: 100%;
-      padding: clamp(24px, 6vw, 38px) 24px;
-      font-size: clamp(3.2rem, 15vw, 5rem);
-      font-weight: 900;
-      letter-spacing: 4px;
-      line-height: 1;
+      display: block !important;
+      width: 100% !important;
+      padding: 36px 20px !important;
+      font-size: 72px !important;
+      font-weight: 900 !important;
+      letter-spacing: 4px !important;
+      line-height: 1 !important;
       color: #fff;
       text-decoration: none;
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      border: 7px solid #fde047;
+      border: 8px solid #fde047;
       border-radius: 999px;
       box-shadow:
         0 10px 0 #7f1d1d,
-        0 18px 36px rgba(0, 0, 0, 0.58);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+        0 18px 36px rgba(0, 0, 0, 0.6);
     }
-
+    
     .fun-btn:active {
       transform: translateY(6px);
       box-shadow:
