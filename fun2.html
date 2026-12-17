@@ -411,6 +411,34 @@
       white-space: pre-line;
     }
 
+    .modal-img {
+      display: block;
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid #f97316;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-link {
+      display: inline-block;
+      text-decoration: none;
+      background: #f97316;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+
     .modal-close {
       cursor: pointer;
       border: none;
@@ -488,8 +516,14 @@
   <div class="modal-backdrop" id="modal-backdrop">
     <div class="modal">
       <h3 id="modal-title"></h3>
+      <a id="modal-img-link" href="#" target="_blank" rel="noopener" style="display:none;">
+        <img id="modal-img" class="modal-img" src="" alt="Cat photo" />
+      </a>
       <p id="modal-body"></p>
-      <button class="modal-close" id="modal-close">Got it</button>
+      <div class="modal-actions">
+        <a id="modal-link" class="modal-link" href="#" target="_blank" rel="noopener" style="display:none;">View Full Photo</a>
+        <button class="modal-close" id="modal-close">Got it</button>
+      </div>
     </div>
   </div>
 
@@ -532,7 +566,10 @@
     const modalContent = {
       cats: {
         title: "🐱 We Got Cats",
-        body: "Meow! You can replace this popup with photos of your favorite cats or link this button to a cats.html page."
+        body: "Tap the photo or button below to open the full picture!",
+        image: "images/cats.jpg",
+        link: "images/cats.jpg",
+        linkText: "View Full Photo"
       },
       qa: {
         title: "❓ Q&A",
@@ -551,12 +588,34 @@
     const backdrop = document.getElementById("modal-backdrop");
     const mTitle = document.getElementById("modal-title");
     const mBody = document.getElementById("modal-body");
+    const mImg = document.getElementById("modal-img");
+    const mImgLink = document.getElementById("modal-img-link");
+    const mLink = document.getElementById("modal-link");
 
     document.querySelectorAll(".beach-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.modal;
-        mTitle.textContent = modalContent[key].title;
-        mBody.textContent = modalContent[key].body;
+        const data = modalContent[key];
+        mTitle.textContent = data.title;
+        mBody.textContent = data.body;
+
+        if (data.image) {
+          mImg.src = data.image;
+          mImgLink.href = data.link || data.image;
+          mImgLink.style.display = "block";
+        } else {
+          mImgLink.style.display = "none";
+          mImg.src = "";
+        }
+
+        if (data.link) {
+          mLink.href = data.link;
+          mLink.textContent = data.linkText || "Open Link";
+          mLink.style.display = "inline-block";
+        } else {
+          mLink.style.display = "none";
+        }
+
         backdrop.classList.add("open");
 
         if (key === "dont") {
