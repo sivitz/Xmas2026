@@ -73,6 +73,23 @@
       color: #fde047;
     }
 
+    /* Highlighted main card for Sivitz Stuff */
+    .card.featured {
+      background: rgba(56, 189, 248, 0.16);
+      border: 3px solid #fde047;
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.35),
+        0 0 22px rgba(253, 224, 71, 0.28);
+      padding: 22px 18px;
+    }
+
+    .card.featured h2 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
     /* Countdown */
     .countdown {
       display: grid;
@@ -131,11 +148,15 @@
 
     .btn.blue {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 4px 0 #075985, 0 8px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 5px 0 #075985, 0 10px 22px rgba(0, 0, 0, 0.4);
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 14px 38px;
     }
 
     .btn.blue:active {
-      box-shadow: 0 1px 0 #075985, 0 3px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 1px 0 #075985, 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .counter-text {
@@ -196,10 +217,11 @@
       </div>
     </section>
 
-    <!-- Sivitz Stuff Link Card -->
-    <div style="text-align: center;">
+    <!-- Featured Sivitz Stuff Link Card -->
+    <section class="card featured">
+      <h2>⭐ Start Here! ⭐</h2>
       <a href="fun2.html" class="btn blue">Sivitz Stuff</a>
-    </div>
+    </section>
 
     <!-- Holiday Burst Button Card -->
     <section class="card">
