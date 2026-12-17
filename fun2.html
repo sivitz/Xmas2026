@@ -392,7 +392,7 @@
       border: 4px solid #0284c7;
       border-radius: 22px;
       padding: 22px;
-      max-width: 380px;
+      max-width: 390px;
       width: 100%;
       text-align: center;
       box-shadow: 0 14px 36px rgba(0,0,0,0.4);
@@ -407,8 +407,15 @@
     .modal p {
       font-size: 1.02rem;
       line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       white-space: pre-line;
+    }
+
+    .gallery-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .modal-img {
@@ -418,7 +425,35 @@
       object-fit: cover;
       border-radius: 14px;
       border: 3px solid #f97316;
-      margin-bottom: 12px;
+      background: #fde68a;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gallery-btn {
+      cursor: pointer;
+      border: none;
+      background: #f97316;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .gallery-btn:active {
+      transform: scale(0.96);
+    }
+
+    .gallery-counter {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0369a1;
     }
 
     .modal-actions {
@@ -516,9 +551,19 @@
   <div class="modal-backdrop" id="modal-backdrop">
     <div class="modal">
       <h3 id="modal-title"></h3>
-      <a id="modal-img-link" href="#" target="_blank" rel="noopener" style="display:none;">
-        <img id="modal-img" class="modal-img" src="" alt="Cat photo" />
-      </a>
+
+      <!-- Photo Gallery (shown for "we got cats") -->
+      <div class="gallery-wrap" id="gallery-wrap">
+        <a id="modal-img-link" href="#" target="_blank" rel="noopener">
+          <img id="modal-img" class="modal-img" src="" alt="Cat photo" />
+        </a>
+        <div class="gallery-controls">
+          <button class="gallery-btn" id="prev-photo" type="button">← Prev</button>
+          <span class="gallery-counter" id="gallery-counter">1 / 1</span>
+          <button class="gallery-btn" id="next-photo" type="button">Next →</button>
+        </div>
+      </div>
+
       <p id="modal-body"></p>
       <div class="modal-actions">
         <a id="modal-link" class="modal-link" href="#" target="_blank" rel="noopener" style="display:none;">View Full Photo</a>
@@ -538,15 +583,13 @@
       if (isCrashing) return;
       isCrashing = true;
       waveEl.classList.remove("crash");
-      void waveEl.offsetWidth; // restart animation
+      void waveEl.offsetWidth;
       waveEl.classList.add("crash");
 
-      // Wash the people out to sea right as the wave hits them
       setTimeout(() => {
         people.forEach((p) => p.classList.add("washed"));
       }, 950);
 
-      // Reset people back onto the sand after the wave recedes
       setTimeout(() => {
         people.forEach((p) => p.classList.remove("washed"));
         isCrashing = false;
@@ -562,14 +605,19 @@
       timerEl.textContent = countdown;
     }, 1000);
 
-    // Button modal content
+    // Add every filename from your images/ folder here:
+    const catImages = [
+      "cats.JPG",
+      "cat2.JPG",
+      "cat3.JPG"
+    ];
+    let currentPhotoIdx = 0;
+
     const modalContent = {
       cats: {
         title: "🐱 We Got Cats",
-        body: "Tap the photo or button below to open the full picture!",
-        image: "images/cats.JPG",
-        link: "images/cats.JPG",
-        linkText: "View Full Photo"
+        body: "Use Prev / Next to flip through the photos, or tap to view full size!",
+        isGallery: true
       },
       qa: {
         title: "❓ Q&A",
@@ -588,9 +636,29 @@
     const backdrop = document.getElementById("modal-backdrop");
     const mTitle = document.getElementById("modal-title");
     const mBody = document.getElementById("modal-body");
+    const galleryWrap = document.getElementById("gallery-wrap");
     const mImg = document.getElementById("modal-img");
     const mImgLink = document.getElementById("modal-img-link");
     const mLink = document.getElementById("modal-link");
+    const counterEl = document.getElementById("gallery-counter");
+
+    function updateGalleryPhoto() {
+      const path = "images/" + catImages[currentPhotoIdx];
+      mImg.src = path;
+      mImgLink.href = path;
+      mLink.href = path;
+      counterEl.textContent = `${currentPhotoIdx + 1} / ${catImages.length}`;
+    }
+
+    document.getElementById("prev-photo").addEventListener("click", () => {
+      currentPhotoIdx = (currentPhotoIdx - 1 + catImages.length) % catImages.length;
+      updateGalleryPhoto();
+    });
+
+    document.getElementById("next-photo").addEventListener("click", () => {
+      currentPhotoIdx = (currentPhotoIdx + 1) % catImages.length;
+      updateGalleryPhoto();
+    });
 
     document.querySelectorAll(".beach-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -599,20 +667,15 @@
         mTitle.textContent = data.title;
         mBody.textContent = data.body;
 
-        if (data.image) {
-          mImg.src = data.image;
-          mImgLink.href = data.link || data.image;
-          mImgLink.style.display = "block";
-        } else {
-          mImgLink.style.display = "none";
-          mImg.src = "";
-        }
-
-        if (data.link) {
-          mLink.href = data.link;
-          mLink.textContent = data.linkText || "Open Link";
+        if (data.isGallery && catImages.length > 0) {
+          currentPhotoIdx = 0;
+          updateGalleryPhoto();
+          galleryWrap.style.display = "flex";
+          mLink.textContent = "View Full Photo";
           mLink.style.display = "inline-block";
         } else {
+          galleryWrap.style.display = "none";
+          mImg.src = "";
           mLink.style.display = "none";
         }
 
