@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Fun - Sivitz 2026 Xmas Spectacular</title>
+  <title>Fun Zone – Sivitz 2026 Xmas Spectacular</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,120 +12,317 @@
     }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
-      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 42%, #bae6fd 65%, #fef08a 100%);
-      color: #0f172a;
+      background: linear-gradient(180deg, #071326 0%, #0e2a4d 55%, #1c4966 100%);
+      color: #fff;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .scene {
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .container {
       position: relative;
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    /* Sun */
-    .sun {
-      position: absolute;
-      top: 7%;
-      right: 12%;
-      width: clamp(58px, 14vw, 96px);
-      height: clamp(58px, 14vw, 96px);
-      border-radius: 50%;
-      background: radial-gradient(circle, #fef08a 0%, #facc15 70%, #f59e0b 100%);
-      box-shadow: 0 0 45px 18px rgba(250, 204, 21, 0.45);
-      z-index: 1;
-    }
-
-    /* Clouds */
-    .cloud {
-      position: absolute;
-      font-size: clamp(2.2rem, 7vw, 3.8rem);
-      opacity: 0.88;
       z-index: 2;
-      pointer-events: none;
-      animation: drift 28s linear infinite;
-    }
-    .cloud.c1 { top: 8%; left: -120px; animation-duration: 32s; }
-    .cloud.c2 { top: 18%; left: -120px; animation-duration: 42s; animation-delay: 12s; }
-
-    @keyframes drift {
-      from { transform: translateX(0); }
-      to   { transform: translateX(calc(100vw + 220px)); }
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 18px calc(36px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    /* Ocean background */
-    .ocean {
-      position: absolute;
-      bottom: 24%;
-      left: 0;
-      width: 100%;
-      height: 22%;
-      background: linear-gradient(180deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
-      z-index: 3;
+    header {
+      text-align: center;
+      padding-top: 6px;
     }
 
-    /* Regular crashing shoreline waves */
-    .wave {
-      position: absolute;
-      bottom: 22%;
-      left: -10%;
-      width: 120%;
-      height: 36px;
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      z-index: 4;
-      animation: waveCrash 4.2s ease-in-out infinite;
-    }
-    .wave.w2 {
-      bottom: 23.5%;
-      background: rgba(186, 230, 253, 0.65);
-      animation-duration: 5.4s;
-      animation-delay: 1.5s;
+    header h1 {
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      font-weight: 900;
+      text-shadow: 0 3px 0 #b91c1c, 0 8px 18px rgba(0, 0, 0, 0.45);
     }
 
-    @keyframes waveCrash {
-      0%, 100% { transform: translateY(8px) scaleY(0.75); opacity: 0.55; }
-      50%      { transform: translateY(-10px) scaleY(1.25); opacity: 0.92; }
+    header p {
+      margin-top: 6px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
     }
 
-    /* Sand beach */
-    .beach {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 25%;
-      background: linear-gradient(180deg, #fde047 0%, #facc15 35%, #eab308 100%);
-      z-index: 5;
-      box-shadow: 0 -4px 14px rgba(255, 255, 255, 0.55);
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid rgba(253, 224, 71, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
-    /* Swaying Palm Trees */
-    .palm {
-      position: absolute;
-      bottom: 20%;
-      font-size: clamp(3.4rem, 11vw, 5.8rem);
-      transform-origin: bottom center;
-      z-index: 6;
-      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.2));
-      animation: sway 3.6s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    .palm.left {
-      left: 2%;
-    }
-    .palm.right {
-      right: 2%;
-      animation-duration: 4.1s;
-      animation-delay: 0.8s;
-      transform: scaleX(-1);
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #fde047;
     }
 
-    @keyframes sway {
-      from { transform: rotate(-6deg); }
-      to
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: rgba(7, 19, 38, 0.6);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .time-box small {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #cbd5e1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      cursor: pointer;
+      border: 3px solid #fde047;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 4px 0 #7f1d1d, 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7f1d1d, 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn.green {
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      box-shadow: 0 4px 0 #14532d, 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn.green:active {
+      box-shadow: 0 1px 0 #14532d, 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .counter-text {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    /* Joke Box */
+    .joke-setup {
+      font-size: 1.05rem;
+      font-weight: 600;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .joke-punchline {
+      font-size: 1.05rem;
+      color: #fde047;
+      font-weight: 700;
+      min-height: 1.6em;
+      margin-bottom: 14px;
+    }
+
+    .joke-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .back-wrap {
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <h1>🎄 Xmas Fun Zone 🎁</h1>
+      <p>Sivitz 2026 Holiday Extras</p>
+    </header>
+
+    <!-- Countdown Card -->
+    <section class="card">
+      <h2>Countdown to Christmas 2026</h2>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">--</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">--</span><small>Hours</small></div>
+        <div class="time-box"><span id="mins">--</span><small>Mins</small></div>
+        <div class="time-box"><span id="secs">--</span><small>Secs</small></div>
+      </div>
+    </section>
+
+    <!-- Holiday Burst Button Card -->
+    <section class="card">
+      <h2>Launch Holiday Cheer</h2>
+      <button class="btn green" id="burst-btn">Tap for Xmas Blast! 🎉</button>
+      <div class="counter-text">Cheer launched: <strong id="blast-count">0</strong> times</div>
+    </section>
+
+    <!-- Joke Generator Card -->
+    <section class="card">
+      <h2>Holiday Joke Machine</h2>
+      <div class="joke-setup" id="joke-setup">Tap "Next Joke" to get started!</div>
+      <div class="joke-punchline" id="joke-punchline"></div>
+      <div class="joke-actions">
+        <button class="btn" id="reveal-btn" style="display:none;">Reveal Answer</button>
+        <button class="btn green" id="next-joke-btn">Next Joke</button>
+      </div>
+    </section>
+
+    <!-- Back Button -->
+    <div class="back-wrap">
+      <a href="index.html" class="btn">← Back to Main Page</a>
+    </div>
+  </div>
+
+  <script>
+    // 1. Countdown to Dec 25, 2026
+    const target = new Date("December 25, 2026 00:00:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+      if (diff === 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div style="grid-column: 1 / -1; font-size: 1.5rem; font-weight: 900; padding: 10px;">🎅 Merry Christmas! 🎄</div>';
+        return;
+      }
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById("mins").textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById("secs").textContent = Math.floor((diff % 60000) / 1000);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Emoji Confetti Burst Canvas
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+    window.addEventListener("resize", () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const emojis = ["🎄", "🎁", "🎅", "⭐", "❄️", "🔔", "🦌", "🍪"];
+    const particles = [];
+    let blastCount = 0;
+
+    function launchBurst(x, y) {
+      blastCount++;
+      document.getElementById("blast-count").textContent = blastCount;
+      for (let i = 0; i < 22; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 8 + 3;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: Math.random() * 16 + 20,
+          emoji: emojis[Math.floor(Math.random() * emojis.length)],
+          angle: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.2,
+          life: 1
+        });
+      }
+    }
+
+    document.getElementById("burst-btn").addEventListener("click", (e) => {
+      const rect = e.target.getBoundingClientRect();
+      launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vy += 0.25;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        p.life -= 0.015;
+        if (p.life <= 0 || p.y > H + 50) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.font = `${p.size}px serif`;
+        ctx.fillText(p.emoji, 0, 0);
+        ctx.restore();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 3. Holiday Joke Machine
+    const jokes = [
+      { q: "What do you call a snowman with a six-pack?", a: "An abdominal snowman!" },
+      { q: "Why does Santa go down the chimney?", a: "Because it soots him!" },
+      { q: "What do elves learn in school?", a: "The elf-abet!" },
+      { q: "What kind of music do elves love best?", a: "Wrap music!" },
+      { q: "Why was the snowman looking through the carrots?", a: "He was picking his nose!" },
+      { q: "What do you get if you cross a bell with a skunk?", a: "Jingle Smells!" }
+    ];
+    let jokeIndex = -1;
+    const setupEl = document.getElementById("joke-setup");
+    const punchEl = document.getElementById("joke-punchline");
+    const revealBtn = document.getElementById("reveal-btn");
+
+    document.getElementById("next-joke-btn").addEventListener("click", () => {
+      jokeIndex = (jokeIndex + 1) % jokes.length;
+      setupEl.textContent = jokes[jokeIndex].q;
+      punchEl.textContent = "";
+      revealBtn.style.display = "inline-block";
+    });
+
+    revealBtn.addEventListener("click", () => {
+      if (jokeIndex >= 0) {
+        punchEl.textContent = jokes[jokeIndex].a;
+        revealBtn.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
