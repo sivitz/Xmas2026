@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fun - Sivitz 2026 Xmas Spectacular</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 42%, #bae6fd 65%, #fef08a 100%);
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Sun */
+    .sun {
+      position: absolute;
+      top: 7%;
+      right: 12%;
+      width: clamp(58px, 14vw, 96px);
+      height: clamp(58px, 14vw, 96px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #facc15 70%, #f59e0b 100%);
+      box-shadow: 0 0 45px 18px rgba(250, 204, 21, 0.45);
+      z-index: 1;
+    }
+
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      opacity: 0.88;
+      z-index: 2;
+      pointer-events: none;
+      animation: drift 28s linear infinite;
+    }
+    .cloud.c1 { top: 8%; left: -120px; animation-duration: 32s; }
+    .cloud.c2 { top: 18%; left: -120px; animation-duration: 42s; animation-delay: 12s; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    /* Ocean background */
+    .ocean {
+      position: absolute;
+      bottom: 24%;
+      left: 0;
+      width: 100%;
+      height: 22%;
+      background: linear-gradient(180deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      z-index: 3;
+    }
+
+    /* Regular crashing shoreline waves */
+    .wave {
+      position: absolute;
+      bottom: 22%;
+      left: -10%;
+      width: 120%;
