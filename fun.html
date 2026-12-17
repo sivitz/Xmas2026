@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Fun Zone – Sivitz 2026 Xmas Spectacular</title>
   <style>
     * {
@@ -12,11 +12,13 @@
     }
 
     html, body {
-      min-height: 100%;
+      width: 100%;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
       background: linear-gradient(180deg, #071326 0%, #0e2a4d 55%, #1c4966 100%);
       color: #fff;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
     #fx-canvas {
@@ -31,29 +33,37 @@
     .container {
       position: relative;
       z-index: 2;
-      max-width: 520px;
+      width: 100%;
+      max-width: 680px;
+      min-height: 100dvh;
       margin: 0 auto;
-      padding: 24px 18px calc(36px + env(safe-area-inset-bottom));
+      padding:
+        max(16px, env(safe-area-inset-top))
+        clamp(14px, 4vw, 28px)
+        max(22px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      gap: clamp(14px, 2.6vh, 24px);
     }
 
     header {
       text-align: center;
-      padding-top: 6px;
+      padding-top: 4px;
     }
 
     header h1 {
-      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      font-size: clamp(2.1rem, 8.8vw, 3.4rem);
       font-weight: 900;
+      line-height: 1.08;
       text-shadow: 0 3px 0 #b91c1c, 0 8px 18px rgba(0, 0, 0, 0.45);
     }
 
     header p {
       margin-top: 6px;
       color: #cbd5e1;
-      font-size: 0.98rem;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
+      font-weight: 600;
     }
 
     .card {
@@ -61,30 +71,31 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 2px solid rgba(253, 224, 71, 0.35);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 22px;
+      padding: clamp(16px, 4vw, 24px);
       text-align: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      width: 100%;
     }
 
     .card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 12px;
+      font-size: clamp(1.2rem, 4.8vw, 1.65rem);
+      margin-bottom: clamp(10px, 2vh, 16px);
       color: #fde047;
     }
 
     /* Highlighted main card for Sivitz Stuff */
     .card.featured {
-      background: rgba(56, 189, 248, 0.16);
-      border: 3px solid #fde047;
+      background: rgba(56, 189, 248, 0.18);
+      border: 4px solid #fde047;
       box-shadow:
-        0 8px 28px rgba(0, 0, 0, 0.35),
-        0 0 22px rgba(253, 224, 71, 0.28);
-      padding: 22px 18px;
+        0 10px 30px rgba(0, 0, 0, 0.38),
+        0 0 26px rgba(253, 224, 71, 0.32);
+      padding: clamp(20px, 5vw, 30px);
     }
 
     .card.featured h2 {
-      font-size: 1.38rem;
+      font-size: clamp(1.45rem, 5.8vw, 2rem);
       font-weight: 900;
       letter-spacing: 0.5px;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
@@ -94,41 +105,46 @@
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: clamp(8px, 2.2vw, 14px);
     }
 
     .time-box {
-      background: rgba(7, 19, 38, 0.6);
-      border-radius: 12px;
-      padding: 10px 4px;
+      background: rgba(7, 19, 38, 0.65);
+      border-radius: 14px;
+      padding: clamp(10px, 2.8vw, 16px) 4px;
     }
 
     .time-box span {
       display: block;
-      font-size: 1.55rem;
+      font-size: clamp(1.7rem, 7vw, 2.6rem);
       font-weight: 900;
+      line-height: 1.1;
     }
 
     .time-box small {
-      font-size: 0.72rem;
+      font-size: clamp(0.72rem, 2.8vw, 0.95rem);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: #cbd5e1;
+      font-weight: 700;
     }
 
-    /* Buttons */
+    /* Fluid Buttons */
     .btn {
       display: inline-block;
+      width: 100%;
+      max-width: 420px;
       cursor: pointer;
       border: 3px solid #fde047;
       border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 1.05rem;
+      padding: clamp(14px, 3.6vw, 18px) clamp(20px, 5vw, 36px);
+      font-size: clamp(1.1rem, 4.6vw, 1.45rem);
       font-weight: 800;
       color: #fff;
       text-decoration: none;
+      text-align: center;
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      box-shadow: 0 4px 0 #7f1d1d, 0 8px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 5px 0 #7f1d1d, 0 8px 18px rgba(0, 0, 0, 0.35);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
@@ -139,7 +155,7 @@
 
     .btn.green {
       background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-      box-shadow: 0 4px 0 #14532d, 0 8px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 5px 0 #14532d, 0 8px 18px rgba(0, 0, 0, 0.35);
     }
 
     .btn.green:active {
@@ -148,52 +164,53 @@
 
     .btn.blue {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 5px 0 #075985, 0 10px 22px rgba(0, 0, 0, 0.4);
-      font-size: 1.25rem;
+      box-shadow: 0 6px 0 #075985, 0 12px 24px rgba(0, 0, 0, 0.42);
+      font-size: clamp(1.35rem, 6vw, 1.9rem);
       font-weight: 900;
       letter-spacing: 0.5px;
-      padding: 14px 38px;
+      padding: clamp(16px, 4.2vw, 22px) clamp(28px, 6vw, 44px);
     }
 
     .btn.blue:active {
-      box-shadow: 0 1px 0 #075985, 0 4px 10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 0 #075985, 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .counter-text {
-      margin-top: 10px;
-      font-size: 0.92rem;
+      margin-top: 12px;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
       color: #e2e8f0;
     }
 
     /* Joke Box */
     .joke-setup {
-      font-size: 1.05rem;
+      font-size: clamp(1.1rem, 4.4vw, 1.38rem);
       font-weight: 600;
-      min-height: 2.6em;
+      min-height: 2.8em;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
+      line-height: 1.35;
     }
 
     .joke-punchline {
-      font-size: 1.05rem;
+      font-size: clamp(1.1rem, 4.4vw, 1.38rem);
       color: #fde047;
-      font-weight: 700;
+      font-weight: 800;
       min-height: 1.6em;
       margin-bottom: 14px;
     }
 
     .joke-actions {
       display: flex;
+      flex-direction: column;
       gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
     .back-wrap {
       text-align: center;
-      margin-top: 6px;
+      margin-top: 2px;
     }
   </style>
 </head>
@@ -255,7 +272,7 @@
       const diff = Math.max(0, target - now);
       if (diff === 0) {
         document.getElementById("countdown").innerHTML =
-          '<div style="grid-column: 1 / -1; font-size: 1.5rem; font-weight: 900; padding: 10px;">🎅 Merry Christmas! 🎄</div>';
+          '<div style="grid-column: 1 / -1; font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 900; padding: 10px;">🎅 Merry Christmas! 🎄</div>';
         return;
       }
       document.getElementById("days").textContent = Math.floor(diff / 86400000);
