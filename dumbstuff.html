@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dumb Stuff – Sivitz 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #064e3b 0%, #047857 35%, #15803d 70%, #14532d 100%);
+    }
+
+    /* Sunbeams filtering through canopy */
+    .sunbeam {
+      position: absolute;
+      top: -10%;
+      width: 38vw;
+      height: 120%;
+      background: linear-gradient(180deg, rgba(254, 240, 138, 0.22) 0%, rgba(254, 240, 138, 0) 75%);
+      transform: rotate(-18deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .sunbeam.b1 { left: 8%; }
+    .sunbeam.b2 { left: 52%; transform: rotate(14deg); width: 28vw; }
+
+    /* Jungle canopy leaves at top */
+    .canopy {
+      position: absolute;
+      top: -16px;
+      left: -5%;
+      width: 110%;
+      display: flex;
+      justify-content: space-around;
+      font-size: clamp(2.8rem, 10vw, 4.8rem);
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .canopy span {
+      display: inline-block;
+      animation: leafSway 3.5s ease-in-out infinite alternate;
+    }
+    .canopy span:nth-child(even) {
+      animation-delay: 1.2s;
+      animation-duration: 4.2s;
+    }
+
+    @keyframes leafSway {
+      from { transform: rotate(-6deg); }
+      to   { transform: rotate(6deg); }
+    }
+
+    /* Jungle trunks in background */
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      width: clamp(28px, 7vw, 56px);
+      height: 100%;
+      background: linear-gradient(90deg, #451a03 0%, #78350f 45%, #451a03 100%);
+      z-index: 2;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    .trunk.t1 { left: 5%; }
+    .trunk.t2 { right: 6%; }
+    .trunk.t3 { left: 32%; width: clamp(18px, 4.5vw, 34px); opacity: 0.45; }
+    .trunk.t4 { right: 34%; width: clamp(18px, 4.5vw, 34px); opacity: 0.45; }
+
+    /* Hanging vines + swinging monkeys */
+    .vine {
+      position: absolute;
+      top: 0;
+      width: 5px;
+      background: linear-gradient(180deg, #166534, #4ade80, #15803d);
+      border-radius: 0 0 6px 6px;
+      transform-origin: top center;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .vine.v1 {
+      left: 18%;
+      height: 44%;
+      animation: swingWide 3.1s ease-in-out infinite alternate;
+    }
+
+    .vine.v2 {
+      right: 20%;
+      height: 36%;
+      animation: swingWideRev 3.8s ease-in-out infinite alternate;
+    }
+
+    .vine.v3 {
+      left: 50%;
+      height: 30%;
+      animation: swingWide 4.3s ease-in-out infinite alternate;
+      animation-delay: 1s;
+    }
+
+    .monkey {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(2.4rem, 7.5vw, 3.6rem);
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    @keyframes swingWide {
+      from { transform: rotate(-28deg); }
+      to   { transform: rotate(28deg); }
+    }
+
+    @keyframes swingWideRev {
+      from { transform: rotate(26deg); }
+      to   { transform: rotate(-26deg); }
+    }
+
+    /* Jungle floor foliage */
+    .floor {
+      position: absolute;
+      bottom: -10px;
+      left: -5%;
+      width: 110%;
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(2.6rem, 9vw, 4.2rem);
+      z-index: 7;
+      pointer-events: none;
+      filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Canvas for candy cane explosions */
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Title */
+    .hero {
+      position: absolute;
+      top: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      text-align: center;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 8.5vw, 4rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow:
+        0 4px 0 #78350f,
+        0 8px 20px rgba(0, 0, 0, 0.6);
+      letter-spacing: 1px;
+    }
+
+    /* Top-right nav links */
+    .nav-links {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 15;
+      display: flex;
+      gap: 6px;
+    }
+
+    .back-link {
+      background: rgba(255, 255, 255, 0.9);
+      color: #14532d;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #22c55e;
+    }
+
+    /* Bottom Pictures Button */
+    .btn-wrap {
+      position: absolute;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+    }
+
+    .pictures-btn {
+      cursor: pointer;
+      border: 4px solid #fef08a;
+      border-radius: 999px;
+      padding: 15px 38px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+      box-shadow: 0 6px 0 #7f1d1d, 0 12px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .pictures-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #7f1d1d, 0 5px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Photo Gallery Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fefce8;
+      color: #14532d;
+      border: 4px solid #f97316;
+      border-radius: 22px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid #16a34a;
+      background: #dcfce7;
+      margin-bottom: 12px;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-btn {
+      cursor: pointer;
+      border: none;
+      background: #f97316;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+    }
+
+    .gallery-counter {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #14532d;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-link {
+      display: inline-block;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      border: none;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 24px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="sunbeam b1"></div>
+    <div class="sunbeam b2"></div>
+
+    <!-- Navigation -->
+    <div class="nav-links">
+      <a href="fun2.html" class="back-link">← Beach</a>
+      <a href="index.html" class="back-link">← Home</a>
+    </div>
+
+    <!-- Tree trunks -->
+    <div class="trunk t1"></div>
+    <div class="trunk t2"></div>
+    <div class="trunk t3"></div>
+    <div class="trunk t4"></div>
+
+    <!-- Canopy -->
+    <div class="canopy">
+      <span>🌴</span><span>🌿</span><span>🍃</span><span>🌿</span><span>🌴</span>
+    </div>
+
+    <!-- Swinging monkeys -->
+    <div class="vine v1"><div class="monkey">🐒</div></div>
+    <div class="vine v2"><div class="monkey">🐒</div></div>
+    <div class="vine v3"><div class="monkey">🐵</div></div>
+
+    <!-- Headline -->
+    <div class="hero">
+      <h1>🐒 Dumb Stuff 🍬</h1>
+    </div>
+
+    <!-- Candy Cane Explosion Canvas -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Jungle Floor -->
+    <div class="floor">
+      <span>🌿</span><span>🌺</span><span>🌴</span><span>🌺</span><span>🌿</span>
+    </div>
+
+    <!-- Pictures Button -->
+    <div class="btn-wrap">
+      <button class="pictures-btn" id="open-pictures" type="button">📸 Pictures</button>
+    </div>
+  </div>
+
+  <!-- Pictures Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <h3>🐒 Dumb Stuff Pictures</h3>
+      <a id="modal-img-link" href="#" target="_blank" rel="noopener">
+        <img id="modal-img" class="modal-img" src="" alt="Dumb stuff photo" />
+      </a>
+      <div class="gallery-controls">
+        <button class="gallery-btn" id="prev-photo" type="button">← Prev</button>
+        <span class="gallery-counter" id="gallery-counter">1 / 6</span>
+        <button class="gallery-btn" id="next-photo" type="button">Next →</button>
+      </div>
+      <div class="modal-actions">
+        <a id="modal-link" class="modal-link" href="#" target="_blank" rel="noopener">View Full Photo</a>
+        <button class="modal-close" id="modal-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Growing & Exploding Candy Canes ---
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const canes = [];
+    const particles = [];
+    const boomColors = [
+      "#ef4444", "#f97316", "#facc15", "#22c55e",
+      "#06b6d4", "#3b82f6", "#a855f7", "#ec4899", "#ffffff"
+    ];
+
+    function spawnCandyCane() {
+      const marginX = Math.max(60, W * 0.16);
+      const minY = H * 0.28;
+      const maxY = H * 0.72;
+      canes.push({
+        x: marginX + Math.random() * (W - marginX * 2),
+        y: minY + Math.random() * (maxY - minY),
+        size: 16,
+        maxSize: Math.min(180, Math.max(125, W * 0.34)),
+        angle: (Math.random() - 0.5) * 0.7,
+        growSpeed: 1.8 + Math.random() * 1.1,
+        wobble: 0
+      });
+    }
+
+    function explode(x, y) {
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = 3 + Math.random() * 8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          r: 4 + Math.random() * 7,
+          color: boomColors[Math.floor(Math.random() * boomColors.length)],
+          life: 1,
+          decay: 0.015 + Math.random() * 0.015
+        });
+      }
+    }
+
+    // Start immediately with one candy cane, then spawn periodically
+    spawnCandyCane();
+    setInterval(spawnCandyCane, 2600);
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Update & draw growing candy canes
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = canes.length - 1; i >= 0; i--) {
+        const c = canes[i];
+        c.size += c.growSpeed;
+        c.wobble += 0.25;
+        const progress = c.size / c.maxSize;
+        const shake = progress > 0.65 ? Math.sin(c.wobble * 2.5) * (progress * 10) : 0;
+
+        ctx.save();
+        ctx.translate(c.x + shake, c.y);
+        ctx.rotate(c.angle + (progress > 0.65 ? Math.sin(c.wobble) * 0.14 : 0));
+        ctx.font = `${c.size}px serif`;
+        ctx.fillText("🍬", 0, 0);
+        ctx.restore();
+
+        if (c.size >= c.maxSize) {
+          explode(c.x, c.y);
+          canes.splice(i, 1);
+        }
+      }
+
+      // Update & draw explosion particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vy += 0.18;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // --- Pictures Gallery (dumb1.JPG – dumb6.JPG) ---
+    const dumbImages = [
+      "dumb1.JPG",
+      "dumb2.JPG",
+      "dumb3.JPG",
+      "dumb4.JPG",
+      "dumb5.JPG",
+      "dumb6.JPG"
+    ];
+    let currentIdx = 0;
+
+    const backdrop = document.getElementById("modal-backdrop");
+    const mImg = document.getElementById("modal-img");
+    const mImgLink = document.getElementById("modal-img-link");
+    const mLink = document.getElementById("modal-link");
+    const counterEl = document.getElementById("gallery-counter");
+
+    function updatePhoto() {
+      const path = "images/" + dumbImages[currentIdx];
+      mImg.src = path;
+      mImgLink.href = path;
+      mLink.href = path;
+      counterEl.textContent = `${currentIdx + 1} / ${dumbImages.length}`;
+    }
+
+    document.getElementById("open-pictures").addEventListener("click", () => {
+      currentIdx = 0;
+      updatePhoto();
+      backdrop.classList.add("open");
+    });
+
+    document.getElementById("prev-photo").addEventListener("click", () => {
+      currentIdx = (currentIdx - 1 + dumbImages.length) % dumbImages.length;
+      updatePhoto();
+    });
+
+    document.getElementById("next-photo").addEventListener("click", () => {
+      currentIdx = (currentIdx + 1) % dumbImages.length;
+      updatePhoto();
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => {
+      backdrop.classList.remove("open");
+    });
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
