@@ -44,19 +44,20 @@
       z-index: 1;
     }
 
-    /* Top badges & nav */
+    /* Bigger Top badges & nav (matching fun2.html) */
     .elf-badge {
       position: absolute;
       top: max(12px, env(safe-area-inset-top));
       left: 12px;
       z-index: 15;
-      background: rgba(153, 27, 27, 0.88);
+      background: rgba(153, 27, 27, 0.92);
       color: #fff;
-      padding: 6px 12px;
+      padding: clamp(10px, 2.6vw, 14px) clamp(14px, 3.6vw, 22px);
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      border: 2px solid #fde047;
+      font-size: clamp(1rem, 3.9vw, 1.35rem);
+      font-weight: 900;
+      border: 3px solid #fde047;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .nav-links {
@@ -65,24 +66,25 @@
       right: 12px;
       z-index: 15;
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .back-link {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #312e81;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 6px 12px;
+      font-weight: 900;
+      font-size: clamp(1rem, 3.9vw, 1.35rem);
+      padding: clamp(10px, 2.6vw, 14px) clamp(14px, 3.6vw, 22px);
       border-radius: 999px;
-      border: 2px solid #fde047;
+      border: 3px solid #fde047;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
-    /* Headline */
+    /* Headline (nudged down slightly to clear the bigger top bar) */
     .hero {
       position: absolute;
-      top: 11%;
+      top: 15%;
       left: 50%;
       transform: translateX(-50%);
       width: 92%;
@@ -675,6 +677,3 @@
   </script>
 </body>
 </html>
-
-      }
-    ];
