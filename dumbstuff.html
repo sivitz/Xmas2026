@@ -226,24 +226,26 @@
     }
 
     /* Top-right nav links */
+        /* Bigger Top-right nav links (matching fun2.html & qanda.html) */
     .nav-links {
       position: absolute;
       top: max(12px, env(safe-area-inset-top));
       right: 12px;
       z-index: 15;
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .back-link {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #14532d;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 6px 12px;
+      font-weight: 900;
+      font-size: clamp(1rem, 3.9vw, 1.35rem);
+      padding: clamp(10px, 2.6vw, 14px) clamp(14px, 3.6vw, 22px);
       border-radius: 999px;
-      border: 2px solid #22c55e;
+      border: 3px solid #22c55e;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     /* Much Bigger Bottom Pictures Button */
