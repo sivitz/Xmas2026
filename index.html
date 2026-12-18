@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Sivitz 2026 Xmas Spectacular</title>
   <style>
     * {
@@ -76,7 +76,7 @@
     /* Center headline */
     .hero-text {
       position: absolute;
-      top: 28%;
+      top: 25%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 92%;
@@ -107,7 +107,7 @@
     /* Flying Santa & Sleigh */
     .santa-track {
       position: absolute;
-      top: 12%;
+      top: 11%;
       left: -320px;
       z-index: 5;
       white-space: nowrap;
@@ -123,7 +123,7 @@
     }
 
     .santa-track-2 {
-      top: 46%;
+      top: 42%;
       left: auto;
       right: -320px;
       font-size: clamp(1.5rem, 4.5vw, 2.6rem);
@@ -150,10 +150,10 @@
       to   { transform: translateY(6px) rotate(2deg); }
     }
 
-    /* Cannons on the left & right edges */
+    /* Huge Cannons on the left & right edges */
     .cannon {
       position: absolute;
-      bottom: 88px;
+      bottom: 145px;
       z-index: 7;
       display: flex;
       align-items: flex-end;
@@ -161,40 +161,40 @@
     }
 
     .cannon.left {
-      left: 6px;
+      left: 4px;
     }
 
     .cannon.right {
-      right: 6px;
+      right: 4px;
       transform: scaleX(-1);
     }
 
     .cannon-barrel {
-      width: 58px;
-      height: 24px;
+      width: 145px;
+      height: 58px;
       background: linear-gradient(180deg, #4b5563 0%, #1f2937 65%, #111827 100%);
-      border: 2px solid #9ca3af;
-      border-radius: 6px 14px 14px 6px;
-      transform-origin: 14px 50%;
+      border: 4px solid #9ca3af;
+      border-radius: 12px 30px 30px 12px;
+      transform-origin: 30px 50%;
       transform: rotate(-38deg);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
       transition: transform 0.12s ease-out;
     }
 
     .cannon-barrel.recoil {
-      transform: rotate(-38deg) translateX(-8px) scaleX(0.92);
+      transform: rotate(-38deg) translateX(-16px) scaleX(0.92);
     }
 
     .cannon-wheel {
       position: absolute;
-      bottom: -10px;
-      left: 10px;
-      width: 28px;
-      height: 28px;
+      bottom: -22px;
+      left: 20px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       background: #92400e;
-      border: 4px solid #451a03;
-      box-shadow: inset 0 0 0 3px #d97706;
+      border: 7px solid #451a03;
+      box-shadow: inset 0 0 0 6px #d97706;
     }
 
     /* Snowy hills / ground */
@@ -203,7 +203,7 @@
       bottom: 0;
       left: -10%;
       width: 120%;
-      height: 118px;
+      height: 175px;
       background: radial-gradient(ellipse at 50% 0%, #ffffff 0%, #e6f2ff 65%, #cbdcf0 100%);
       border-radius: 50% 50% 0 0 / 35% 35% 0 0;
       z-index: 4;
@@ -213,7 +213,7 @@
     /* Running kids layer */
     .kids-layer {
       position: absolute;
-      bottom: 62px;
+      bottom: 120px;
       left: 0;
       width: 100%;
       height: 55px;
@@ -274,37 +274,36 @@
       to   { transform: translateX(calc(-100vw - 100px)); }
     }
 
-    /* Bottom Fun Button */
-    .fun-btn-wrap {
+    /* Same button pattern as qanda.html */
+    .btn-wrap {
       position: absolute;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(20px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 10;
+      width: 92%;
+      max-width: 480px;
+      text-align: center;
+      z-index: 15;
     }
 
     .fun-btn {
-      display: inline-block;
-      padding: 13px 44px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #fff;
-      text-decoration: none;
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      border: 3px solid #fde047;
+      width: 100%;
+      cursor: pointer;
+      border: 5px solid #fde047;
       border-radius: 999px;
-      box-shadow:
-        0 5px 0 #7f1d1d,
-        0 10px 22px rgba(0, 0, 0, 0.45);
+      padding: clamp(20px, 5vw, 28px) clamp(28px, 8vw, 56px);
+      font-size: clamp(1.9rem, 8vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 8px 0 #7f1d1d, 0 16px 30px rgba(0, 0, 0, 0.5);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .fun-btn:active {
-      transform: translateY(4px);
-      box-shadow:
-        0 1px 0 #7f1d1d,
-        0 4px 10px rgba(0, 0, 0, 0.45);
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #7f1d1d, 0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
     @media (min-width: 768px) {
@@ -313,7 +312,7 @@
         transform: translateY(-2px);
       }
       .cannon {
-        bottom: 92px;
+        bottom: 152px;
       }
     }
   </style>
@@ -360,9 +359,9 @@
       <div class="kid k4"><span class="kid-inner">🧒</span></div>
     </div>
 
-    <!-- Bottom Fun Button -->
-    <div class="fun-btn-wrap">
-      <a href="fun.html" class="fun-btn">Fun</a>
+    <!-- Bottom Fun Button (identical structure to qanda.html) -->
+    <div class="btn-wrap">
+      <button class="fun-btn" type="button" onclick="window.location.href='fun.html'">Fun</button>
     </div>
   </div>
 
@@ -415,8 +414,8 @@
       barrel.classList.add("recoil");
       setTimeout(() => barrel.classList.remove("recoil"), 140);
 
-      const startX = isLeft ? 54 : W - 54;
-      const startY = H - 135;
+      const startX = isLeft ? 124 : W - 124;
+      const startY = H - 232;
       const speedX = (isLeft ? 1 : -1) * (W * 0.0085 + Math.random() * (W * 0.005) + 2.8);
       const speedY = -(H * 0.017 + Math.random() * 3.5 + 2.5);
 
@@ -427,17 +426,17 @@
         vy: speedY,
         angle: 0,
         spin: (isLeft ? 1 : -1) * (0.06 + Math.random() * 0.08),
-        size: Math.max(28, Math.min(44, W * 0.08))
+        size: Math.max(85, Math.min(130, W * 0.22))
       });
 
       // Smoke puffs
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 14; i++) {
         puffs.push({
           x: startX,
           y: startY,
-          vx: (isLeft ? 1 : -1) * (Math.random() * 3 + 1),
-          vy: -(Math.random() * 2.5 + 0.5),
-          r: Math.random() * 8 + 5,
+          vx: (isLeft ? 1 : -1) * (Math.random() * 4.5 + 1.5),
+          vy: -(Math.random() * 3.8 + 0.8),
+          r: Math.random() * 16 + 9,
           life: 1
         });
       }
@@ -476,7 +475,7 @@
         ctx.fill();
         p.x += p.vx;
         p.y += p.vy;
-        p.r += 0.3;
+        p.r += 0.45;
         p.life -= 0.035;
         if (p.life <= 0) puffs.splice(i, 1);
       }
@@ -498,7 +497,7 @@
         ctx.fillText("🎄", 0, 0);
         ctx.restore();
 
-        if (t.y > H + 60 || t.x < -80 || t.x > W + 80) {
+        if (t.y > H + 140 || t.x < -160 || t.x > W + 160) {
           trees.splice(i, 1);
         }
       }
