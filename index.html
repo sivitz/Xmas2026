@@ -63,6 +63,62 @@
       z-index: 2;
     }
 
+    /* Parachuting Snowmen */
+    .parachute-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .chuter {
+      position: absolute;
+      top: -130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: dropDown linear infinite;
+    }
+
+    .chuter-sway {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: swayChute 2.6s ease-in-out infinite alternate;
+    }
+
+    .chute-emoji {
+      font-size: clamp(2.6rem, 8.5vw, 3.8rem);
+      line-height: 0.85;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .snowman-emoji {
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      line-height: 1;
+      margin-top: -6px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .chuter.s1 { left: 10%; animation-duration: 11s; animation-delay: 0s; }
+    .chuter.s2 { left: 42%; animation-duration: 13s; animation-delay: 3.5s; }
+    .chuter.s3 { left: 74%; animation-duration: 10s; animation-delay: 6.5s; }
+    .chuter.s4 { left: 26%; animation-duration: 14s; animation-delay: 8.5s; }
+
+    @keyframes dropDown {
+      0%   { transform: translateY(0); opacity: 0; }
+      6%   { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(calc(100dvh + 160px)); opacity: 0; }
+    }
+
+    @keyframes swayChute {
+      from { transform: rotate(-16deg) translateX(-10px); }
+      to   { transform: rotate(16deg) translateX(10px); }
+    }
+
     /* Canvas for snowfall & flying trees from cannons */
     #fx-canvas {
       position: absolute;
@@ -210,13 +266,13 @@
       box-shadow: 0 -4px 20px rgba(255, 255, 255, 0.35);
     }
 
-    /* Running kids layer */
+    /* Much Bigger Running kids layer */
     .kids-layer {
       position: absolute;
-      bottom: 120px;
+      bottom: 122px;
       left: 0;
       width: 100%;
-      height: 55px;
+      height: 85px;
       z-index: 7;
       pointer-events: none;
     }
@@ -224,8 +280,8 @@
     .kid {
       position: absolute;
       bottom: 0;
-      font-size: clamp(1.9rem, 5.5vw, 2.5rem);
-      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+      font-size: clamp(3.2rem, 11vw, 4.8rem);
+      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
       will-change: transform;
     }
 
@@ -236,81 +292,45 @@
 
     @keyframes runBounce {
       from { transform: translateY(0) rotate(-6deg); }
-      to   { transform: translateY(-9px) rotate(6deg); }
+      to   { transform: translateY(-12px) rotate(6deg); }
     }
 
     .kid.k1 {
-      left: -50px;
+      left: -90px;
       animation: runRight 7s linear infinite;
     }
     .kid.k2 {
-      left: -50px;
-      bottom: 8px;
-      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      left: -90px;
+      bottom: 10px;
+      font-size: clamp(2.9rem, 10vw, 4.2rem);
       animation: runRight 9.5s linear infinite;
       animation-delay: 2.5s;
     }
     .kid.k3 {
-      right: -50px;
+      right: -90px;
       bottom: 4px;
       animation: runLeft 8s linear infinite;
       animation-delay: 1s;
     }
     .kid.k4 {
-      right: -50px;
-      bottom: 12px;
-      font-size: clamp(1.65rem, 4.8vw, 2.1rem);
+      right: -90px;
+      bottom: 14px;
+      font-size: clamp(2.8rem, 9.5vw, 4rem);
       animation: runLeft 11s linear infinite;
       animation-delay: 4.5s;
     }
 
     @keyframes runRight {
       from { transform: translateX(0) scaleX(-1); }
-      to   { transform: translateX(calc(100vw + 100px)) scaleX(-1); }
+      to   { transform: translateX(calc(100vw + 180px)) scaleX(-1); }
     }
 
     @keyframes runLeft {
       from { transform: translateX(0); }
-      to   { transform: translateX(calc(-100vw - 100px)); }
-    }
-
-    /* Same button pattern as qanda.html */
-    .btn-wrap {
-      position: absolute;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      max-width: 480px;
-      text-align: center;
-      z-index: 15;
-    }
-
-    .fun-btn {
-      width: 100%;
-      cursor: pointer;
-      border: 5px solid #fde047;
-      border-radius: 999px;
-      padding: clamp(20px, 5vw, 28px) clamp(28px, 8vw, 56px);
-      font-size: clamp(1.9rem, 8vw, 2.8rem);
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 1px;
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      box-shadow: 0 8px 0 #7f1d1d, 0 16px 30px rgba(0, 0, 0, 0.5);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .fun-btn:active {
-      transform: translateY(5px);
-      box-shadow: 0 3px 0 #7f1d1d, 0 6px 14px rgba(0, 0, 0, 0.45);
+      to   { transform: translateX(calc(-100vw - 180px)); }
     }
 
     @media (min-width: 768px) {
-      .fun-btn:hover {
-        background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-        transform: translateY(-2px);
-      }
       .cannon {
         bottom: 152px;
       }
@@ -321,6 +341,14 @@
   <div class="scene">
     <div class="stars" id="stars"></div>
     <div class="moon"></div>
+
+    <!-- Parachuting Snowmen -->
+    <div class="parachute-layer">
+      <div class="chuter s1"><div class="chuter-sway"><span class="chute-emoji">🪂</span><span class="snowman-emoji">⛄</span></div></div>
+      <div class="chuter s2"><div class="chuter-sway"><span class="chute-emoji">🪂</span><span class="snowman-emoji">☃️</span></div></div>
+      <div class="chuter s3"><div class="chuter-sway"><span class="chute-emoji">🪂</span><span class="snowman-emoji">⛄</span></div></div>
+      <div class="chuter s4"><div class="chuter-sway"><span class="chute-emoji">🪂</span><span class="snowman-emoji">☃️</span></div></div>
+    </div>
 
     <!-- Flying Santa -->
     <div class="santa-track">
@@ -359,9 +387,11 @@
       <div class="kid k4"><span class="kid-inner">🧒</span></div>
     </div>
 
-    <!-- Bottom Fun Button (identical structure to qanda.html) -->
-    <div class="btn-wrap">
-      <button class="fun-btn" type="button" onclick="window.location.href='fun.html'">Fun</button>
+    <!-- Bottom Fun Button -->
+    <div style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 480px; z-index: 9999;">
+      <button type="button" onclick="window.location.href='fun.html'" style="width: 100%; padding: 28px 20px; font-size: 48px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #ef4444, #b91c1c); border: 6px solid #fde047; border-radius: 999px; box-shadow: 0 8px 0 #7f1d1d;">
+        Fun
+      </button>
     </div>
   </div>
 
