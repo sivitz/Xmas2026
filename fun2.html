@@ -136,16 +136,41 @@
       to   { transform: scaleX(-1) rotate(8deg); }
     }
 
-    /* Beach Shack */
+    /* Clickable Beach Shack */
     .shack {
       position: absolute;
       bottom: 34%;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 5;
+      z-index: 9;
       width: clamp(130px, 34vw, 185px);
       text-align: center;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .shack:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    .shack.destroyed {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2) rotate(18deg);
       pointer-events: none;
+    }
+
+    .shack.rebuilding {
+      opacity: 0.45;
+      transform: translateX(-50%) scale(0.75);
+      pointer-events: none;
+      animation: shackShake 0.18s linear infinite;
+    }
+
+    @keyframes shackShake {
+      0%   { transform: translateX(calc(-50% - 3px)) scale(0.75); }
+      50%  { transform: translateX(calc(-50% + 3px)) scale(0.78); }
+      100% { transform: translateX(calc(-50% - 3px)) scale(0.75); }
     }
 
     .shack-roof {
@@ -195,6 +220,49 @@
       background: #78350f;
       border-radius: 4px 4px 0 0;
       border-bottom: 5px solid #d97706;
+    }
+
+    /* Construction Crew */
+    .crew {
+      position: absolute;
+      bottom: 33.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .crew.active {
+      display: flex;
+    }
+
+    .crew-workers {
+      font-size: clamp(2.1rem, 6.5vw, 3rem);
+      display: flex;
+      gap: 6px;
+      animation: hammerBob 0.25s ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    }
+
+    .crew-sign {
+      background: #facc15;
+      color: #1e293b;
+      border: 3px solid #78350f;
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    @keyframes hammerBob {
+      from { transform: translateY(0) rotate(-6deg); }
+      to   { transform: translateY(-6px) rotate(6deg); }
     }
 
     /* Beach Chairs */
@@ -269,7 +337,17 @@
       opacity: 0;
     }
 
-    /* Giant 30-second Rogue Wave */
+    /* Canvas for shack explosion & raining tortoises */
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 11;
+    }
+
+    /* Giant 20-second Rogue Wave */
     .big-wave {
       position: absolute;
       top: 100%;
@@ -504,7 +582,7 @@
 </head>
 <body>
   <div class="scene">
-    <div class="wave-badge">🌊 Big wave in: <span id="wave-timer">30</span>s</div>
+    <div class="wave-badge">🌊 Big wave in: <span id="wave-timer">20</span>s</div>
 
     <div class="nav-links">
       <a href="fun.html" class="back-link">← Fun</a>
@@ -525,13 +603,19 @@
     <!-- Sand -->
     <div class="sand"></div>
 
-    <!-- Beach Shack -->
-    <div class="shack">
+    <!-- Clickable Beach Shack -->
+    <div class="shack" id="shack" title="Click the shack!">
       <div class="shack-roof"></div>
       <div class="shack-body">
         <div class="shack-sign">Sivitz Shack</div>
         <div class="shack-window"></div>
       </div>
+    </div>
+
+    <!-- Construction Crew (appears after explosion) -->
+    <div class="crew" id="crew">
+      <div class="crew-sign">🚧 Rebuilding...</div>
+      <div class="crew-workers">👷‍♂️🔨🔧👷‍♀️</div>
     </div>
 
     <!-- Beach Chairs -->
@@ -553,6 +637,9 @@
 
     <!-- Giant Rogue Wave -->
     <div class="big-wave" id="big-wave"></div>
+
+    <!-- Explosion & Tortoise Rain Canvas -->
+    <canvas id="fx-canvas"></canvas>
 
     <!-- 4 Foreground Buttons -->
     <div class="buttons-grid">
@@ -589,10 +676,11 @@
   </div>
 
   <script>
+    // --- Big Wave (every 20 seconds) ---
     const waveEl = document.getElementById("big-wave");
     const timerEl = document.getElementById("wave-timer");
     const people = document.querySelectorAll(".person");
-    let countdown = 30;
+    let countdown = 20;
     let isCrashing = false;
 
     function triggerBigWave() {
@@ -616,12 +704,143 @@
       countdown--;
       if (countdown <= 0) {
         triggerBigWave();
-        countdown = 30;
+        countdown = 20;
       }
       timerEl.textContent = countdown;
     }, 1000);
 
-    // Gallery filenames in your images/ folder:
+    // --- Shack Explosion, Tortoise Rain & Construction Crew ---
+    const shackEl = document.getElementById("shack");
+    const crewEl = document.getElementById("crew");
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const fxParticles = [];
+    const tortoises = [];
+    let shackBusy = false;
+
+    function explodeShack() {
+      if (shackBusy) return;
+      shackBusy = true;
+
+      const rect = shackEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      shackEl.classList.add("destroyed");
+
+      // Fire, smoke & wood debris burst
+      const blastEmojis = ["💥", "🔥", "💨", "🪵", "⚡"];
+      for (let i = 0; i < 36; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 10;
+        fxParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          size: 22 + Math.random() * 24,
+          emoji: blastEmojis[Math.floor(Math.random() * blastEmojis.length)],
+          angle: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.012
+        });
+      }
+
+      // Start raining tortoises across the screen
+      for (let i = 0; i < 34; i++) {
+        setTimeout(() => {
+          tortoises.push({
+            x: Math.random() * W,
+            y: -40 - Math.random() * 120,
+            vx: (Math.random() - 0.5) * 1.8,
+            vy: 3.5 + Math.random() * 4.5,
+            size: 32 + Math.random() * 24,
+            angle: (Math.random() - 0.5) * 0.8,
+            spin: (Math.random() - 0.5) * 0.09
+          });
+        }, i * 110);
+      }
+
+      // Bring in construction workers to rebuild
+      setTimeout(() => {
+        crewEl.classList.add("active");
+        shackEl.classList.remove("destroyed");
+        shackEl.classList.add("rebuilding");
+      }, 2200);
+
+      // Finish rebuilding and restore the shack
+      setTimeout(() => {
+        crewEl.classList.remove("active");
+        shackEl.classList.remove("rebuilding");
+        shackBusy = false;
+      }, 5800);
+    }
+
+    shackEl.addEventListener("click", explodeShack);
+
+    function animateFX() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Draw explosion debris
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.vy += 0.25;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.font = `${p.size}px serif`;
+        ctx.fillText(p.emoji, 0, 0);
+        ctx.restore();
+      }
+
+      // Draw raining tortoises
+      for (let i = tortoises.length - 1; i >= 0; i--) {
+        const t = tortoises[i];
+        t.x += t.vx;
+        t.y += t.vy;
+        t.angle += t.spin;
+
+        ctx.save();
+        ctx.translate(t.x, t.y);
+        ctx.rotate(t.angle);
+        ctx.font = `${t.size}px serif`;
+        ctx.fillText("🐢", 0, 0);
+        ctx.restore();
+
+        if (t.y > H + 80) {
+          tortoises.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateFX);
+    }
+
+    animateFX();
+
+    // --- Gallery & Modal ---
     const catImages = [
       "cats.JPG",
       "cats2.JPG",
@@ -692,7 +911,7 @@
 
         if (key === "dont") {
           triggerBigWave();
-          countdown = 30;
+          countdown = 20;
           timerEl.textContent = countdown;
         }
       });
