@@ -175,9 +175,18 @@
       box-shadow: 0 2px 0 #075985, 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
+    .btn.purple {
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      box-shadow: 0 5px 0 #581c87, 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn.purple:active {
+      box-shadow: 0 1px 0 #581c87, 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
     .counter-text {
       margin-top: 12px;
-      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      font-size: clamp(0.98rem, 3.8vw, 1.2rem);
       color: #e2e8f0;
     }
 
@@ -234,17 +243,23 @@
       </div>
     </section>
 
+    <!-- Music Toggle Card -->
+    <section class="card">
+      <h2>Holiday Soundtrack</h2>
+      <button class="btn purple" id="music-btn" type="button">🎵 Play Xmas Music</button>
+    </section>
+
     <!-- Featured Sivitz Stuff Link Card -->
     <section class="card featured">
       <h2>⭐ Start Here! ⭐</h2>
       <a href="fun2.html" class="btn blue">Sivitz Stuff</a>
     </section>
 
-    <!-- Holiday Burst Button Card -->
+    <!-- Global Holiday Burst Button Card -->
     <section class="card">
       <h2>Launch Holiday Cheer</h2>
-      <button class="btn green" id="burst-btn">Tap for Xmas Blast! 🎉</button>
-      <div class="counter-text">Cheer launched: <strong id="blast-count">0</strong> times</div>
+      <button class="btn green" id="burst-btn" type="button">Tap for Xmas Blast! 🎉</button>
+      <div class="counter-text">Global cheer launched: <strong id="blast-count">...</strong> times</div>
     </section>
 
     <!-- Joke Generator Card -->
@@ -253,8 +268,8 @@
       <div class="joke-setup" id="joke-setup">Tap "Next Joke" to get started!</div>
       <div class="joke-punchline" id="joke-punchline"></div>
       <div class="joke-actions">
-        <button class="btn" id="reveal-btn" style="display:none;">Reveal Answer</button>
-        <button class="btn green" id="next-joke-btn">Next Joke</button>
+        <button class="btn" id="reveal-btn" type="button" style="display:none;">Reveal Answer</button>
+        <button class="btn green" id="next-joke-btn" type="button">Next Joke</button>
       </div>
     </section>
 
@@ -283,7 +298,108 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 2. Emoji Confetti Burst Canvas
+    // 2. Built-in Jingle Bells Music Box (Web Audio API - no MP3 needed!)
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    // Frequencies (Hz) for "Jingle Bells" chorus
+    const notes = {
+      E4: 329.63, G4: 392.00, C4: 261.63, D4: 293.66, F4: 349.23, R: 0
+    };
+    const melody = [
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5], ["E4", 4],
+      ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
+      ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
+      ["E4", 1], ["D4", 1], ["D4", 1], ["E4", 1], ["D4", 2], ["G4", 2],
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5], ["E4", 4],
+      ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
+      ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
+      ["G4", 1], ["G4", 1], ["F4", 1], ["D4", 1], ["C4", 4]
+    ];
+
+    function playNextNote() {
+      if (!musicPlaying || !audioCtx) return;
+      const [note, beats] = melody[noteIndex];
+      const dur = beats * 0.28;
+      if (notes[note] > 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(notes[note], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur - 0.02);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      }
+      noteIndex = (noteIndex + 1) % melody.length;
+      musicTimer = setTimeout(playNextNote, dur * 1000);
+    }
+
+    const musicBtn = document.getElementById("music-btn");
+    musicBtn.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) {
+        musicBtn.textContent = "🔇 Stop Xmas Music";
+        playNextNote();
+      } else {
+        clearTimeout(musicTimer);
+        musicBtn.textContent = "🎵 Play Xmas Music";
+      }
+    });
+
+    // 3. Global Persistent Counter + Emoji Confetti Burst Canvas
+    const COUNTER_URL = "https://api.counterapi.dev/v1/sivitz-xmas-2026/holiday-cheer";
+    const blastCountEl = document.getElementById("blast-count");
+    let localFallbackCount = parseInt(localStorage.getItem("sivitz_cheer_count") || "0", 10);
+
+    // Load current global total on page load
+    async function loadGlobalCount() {
+      try {
+        const res = await fetch(COUNTER_URL);
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        const count = typeof data.count === "number" ? data.count : 0;
+        blastCountEl.textContent = count.toLocaleString();
+        localStorage.setItem("sivitz_cheer_count", String(count));
+      } catch (err) {
+        blastCountEl.textContent = localFallbackCount.toLocaleString();
+      }
+    }
+    loadGlobalCount();
+
+    async function incrementGlobalCount() {
+      try {
+        const res = await fetch(COUNTER_URL + "/up");
+        if (!res.ok) throw new Error("up failed");
+        const data = await res.json();
+        if (typeof data.count === "number") {
+          blastCountEl.textContent = data.count.toLocaleString();
+          localStorage.setItem("sivitz_cheer_count", String(data.count));
+          return;
+        }
+      } catch (err) {
+        // Fallback to localStorage if blocked/offline
+        localFallbackCount++;
+        localStorage.setItem("sivitz_cheer_count", String(localFallbackCount));
+        blastCountEl.textContent = localFallbackCount.toLocaleString();
+      }
+    }
+
     const canvas = document.getElementById("fx-canvas");
     const ctx = canvas.getContext("2d");
     let W = (canvas.width = window.innerWidth);
@@ -295,11 +411,9 @@
 
     const emojis = ["🎄", "🎁", "🎅", "⭐", "❄️", "🔔", "🦌", "🍪"];
     const particles = [];
-    let blastCount = 0;
 
     function launchBurst(x, y) {
-      blastCount++;
-      document.getElementById("blast-count").textContent = blastCount;
+      incrementGlobalCount();
       for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 8 + 3;
@@ -349,7 +463,7 @@
     }
     animate();
 
-    // 3. Holiday Joke Machine
+    // 4. Holiday Joke Machine
     const jokes = [
       { q: "What do you call a snowman with a six-pack?", a: "An abdominal snowman!" },
       { q: "Why does Santa go down the chimney?", a: "Because it soots him!" },
