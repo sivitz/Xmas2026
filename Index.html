@@ -274,42 +274,36 @@
       to   { transform: translateX(calc(-100vw - 100px)); }
     }
 
-    /* Giant Bottom Fun Button */
-        /* Massive Bottom Fun Button */
-    .fun-btn-wrap {
-      position: fixed;
-      bottom: 20px;
+    /* Same button pattern as qanda.html */
+    .btn-wrap {
+      position: absolute;
+      bottom: max(20px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 99;
-      width: 92vw;
-      max-width: 560px;
+      width: 92%;
+      max-width: 480px;
       text-align: center;
+      z-index: 15;
     }
 
     .fun-btn {
-      display: block !important;
-      width: 100% !important;
-      padding: 36px 20px !important;
-      font-size: 72px !important;
-      font-weight: 900 !important;
-      letter-spacing: 4px !important;
-      line-height: 1 !important;
-      color: #fff;
-      text-decoration: none;
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      border: 8px solid #fde047;
+      width: 100%;
+      cursor: pointer;
+      border: 5px solid #fde047;
       border-radius: 999px;
-      box-shadow:
-        0 10px 0 #7f1d1d,
-        0 18px 36px rgba(0, 0, 0, 0.6);
+      padding: clamp(20px, 5vw, 28px) clamp(28px, 8vw, 56px);
+      font-size: clamp(1.9rem, 8vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 8px 0 #7f1d1d, 0 16px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    
+
     .fun-btn:active {
-      transform: translateY(6px);
-      box-shadow:
-        0 4px 0 #7f1d1d,
-        0 8px 16px rgba(0, 0, 0, 0.45);
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #7f1d1d, 0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
     @media (min-width: 768px) {
@@ -365,9 +359,9 @@
       <div class="kid k4"><span class="kid-inner">🧒</span></div>
     </div>
 
-    <!-- Bottom Fun Button -->
-    <div class="fun-btn-wrap">
-      <a href="fun.html" class="fun-btn">Fun</a>
+    <!-- Bottom Fun Button (identical structure to qanda.html) -->
+    <div class="btn-wrap">
+      <button class="fun-btn" type="button" onclick="window.location.href='fun.html'">Fun</button>
     </div>
   </div>
 
